@@ -1,32 +1,30 @@
 # 4. Teclado y foco
 
-Navegar con el teclado es recorrer una interfaz sin ratón, con el tabulador, Intro, Espacio y las flechas. Lo hacen quien tiene movilidad reducida en las manos, quien usa un lector de pantalla, quien tiene temblores o quien rellena formularios más rápido así, y para todas esas personas lo que no se puede hacer con el teclado no existe (2.1.1, A).
+Navegar con el teclado es recorrer una interfaz sin ratón, usando el tabulador para pasar de un elemento a otro, Intro y Espacio para activarlos y las flechas para elegir entre opciones. Lo hace quien tiene movilidad reducida en las manos y no puede manejar un ratón, quien usa un lector de pantalla (que se controla con el teclado), quien tiene temblores y no acierta con el puntero, y también mucha gente que simplemente rellena los formularios más rápido así. Para todas esas personas, lo que no se puede hacer con el teclado no existe (2.1.1, A).
 
-Si has usado los elementos correctos de HTML, casi todo funciona ya: los enlaces, los botones y los campos reciben el foco y responden al teclado sin una línea de código. En este apartado vas a comprobarlo y a revisar las tres cosas que más se rompen: que el foco **se vea**, que siga **un orden lógico** y que se pueda **saltar** lo que se repite.
+La parte buena es que, si has usado los elementos correctos de HTML, casi todo funciona ya, porque los enlaces, los botones y los campos de formulario reciben el foco y responden al teclado sin que tengas que escribir una línea de código. Lo que suele fallar es que el foco no se vea, que salte sin seguir un orden lógico o que haya que recorrer en cada pantalla los mismos enlaces de la cabecera antes de llegar al contenido, y eso es lo que vas a revisar a continuación.
 
 ![Recorrido del foco por la pantalla de reservas: enlace para saltar al contenido, navegación, contenido principal y botón principal, en el orden de lectura](img/orbita4_04_esquema_foco.svg)
 
 ## La prueba del teclado
 
-Esta prueba no necesita ninguna herramienta. Deja el ratón a un lado y recorre tu **happy path completo** solo con estas teclas:
+Esta prueba no necesita ninguna herramienta, solo un poco de paciencia. Deja el ratón a un lado y recorre tu happy path completo, de la primera pantalla a la última, usando únicamente estas teclas:
 
 | Tecla | Qué hace |
 |---|---|
-| **Tab** / **Mayús + Tab** | Pasa al siguiente o al anterior elemento interactivo |
-| **Intro** | Sigue un enlace o pulsa un botón |
-| **Espacio** | Pulsa un botón, marca una casilla o despliega un `<select>` |
-| **Flechas** | Cambian de opción en un grupo de radios o en un `<select>` |
-| **Esc** | Cierra lo que esté abierto |
+| Tab y Mayús + Tab | Pasa al siguiente o al anterior elemento interactivo |
+| Intro | Sigue un enlace o pulsa un botón |
+| Espacio | Pulsa un botón, marca una casilla o despliega un `<select>` |
+| Flechas | Cambian de opción en un grupo de radios o en un `<select>` |
+| Esc | Cierra lo que esté abierto |
 
-En macOS, Safari no lleva el foco a los enlaces con el tabulador por defecto. Actívalo en **Ajustes › Avanzado › Pulsar Tab para resaltar cada ítem** o haz la prueba en Firefox o Chrome.
-
-Mientras recorres la aplicación, apunta en tu `ACCESIBILIDAD.md` cada sitio en el que no sepas dónde está el foco, en el que el foco salte a un sitio inesperado o en el que algo no responda.
+Si trabajas con un Mac, ten en cuenta que Safari no lleva el foco a los enlaces con el tabulador a menos que lo actives en **Ajustes › Avanzado › Pulsar Tab para resaltar cada ítem**, así que puede ser más cómodo hacer la prueba en Firefox o en Chrome. Mientras recorres la aplicación, apunta en tu `ACCESIBILIDAD.md` cada momento en el que no sepas dónde está el foco, en el que salte a un sitio inesperado o en el que algo no responda.
 
 ## El foco tiene que verse
 
-El indicador del foco es, para quien usa el teclado, lo mismo que el puntero para quien usa el ratón (2.4.7, AA). El error más común es quitarlo porque "queda feo" con `outline: none`, y es de los más graves.
+El indicador del foco cumple, para quien usa el teclado, la misma función que el puntero para quien usa el ratón (2.4.7, AA). El error más habitual es quitarlo con `outline: none` porque «queda feo», y es también uno de los más graves, ya que deja a quien navega con el teclado sin saber dónde está.
 
-Los navegadores dibujan uno por defecto, pero no siempre se ve bien sobre tus colores ni en el modo oscuro. Lo mejor es diseñarlo como **un estado más de tus componentes**, igual que hover o desactivado, con un token propio. La pseudoclase **`:focus-visible`** lo muestra solo cuando se navega con el teclado y lo oculta al hacer clic con el ratón:
+Los navegadores dibujan un indicador por defecto, pero no siempre se ve bien sobre tus colores, y menos aún en el modo oscuro. Lo mejor es diseñarlo como un estado más de tus componentes, igual que el hover o el estado desactivado, con un token propio para su color. La pseudoclase `:focus-visible` permite mostrarlo solo cuando se navega con el teclado y ocultarlo cuando se hace clic con el ratón:
 
 ```scss
 // elements/_focus.scss
@@ -36,27 +34,21 @@ Los navegadores dibujan uno por defecto, pero no siempre se ve bien sobre tus co
 }
 ```
 
-Con esta regla en la capa Elements, todos los elementos interactivos de la aplicación tienen el mismo foco. Si un componente necesita otro (por ejemplo, una tarjeta enlazada sobre un fondo oscuro), lo cambia en su propio fichero, también con `:focus-visible`.
+Al poner esta regla en la capa Elements, todos los elementos interactivos de la aplicación comparten el mismo foco. Si algún componente necesita uno distinto, por ejemplo una tarjeta enlazada sobre un fondo oscuro, lo cambia en su propio fichero, usando también `:focus-visible`. Sea cual sea el diseño que elijas, el indicador tiene que tener un contraste de al menos 3:1 con el fondo que lo rodea, en los dos modos (1.4.11, AA), y un `outline` del color principal con un pequeño `outline-offset` suele cumplirlo en ambos.
 
-El indicador tiene que tener un **contraste de al menos 3:1** con el fondo que lo rodea (1.4.11, AA), en los dos modos. Un `outline` del color principal con un pequeño `outline-offset` suele funcionar en ambos.
-
-Comprueba también que el elemento con el foco **no queda tapado** por una cabecera fija o una barra inferior al desplazarte (2.4.11, AA). Si te pasa, `scroll-padding-top` en el `<html>` con la altura de la cabecera lo resuelve.
+Comprueba también que el elemento que tiene el foco no queda tapado por una cabecera fija o una barra inferior cuando la página se desplaza (2.4.11, AA). Si te ocurre, puedes resolverlo con `scroll-padding-top` en el `<html>`, dándole la altura de la cabecera.
 
 ## El orden del foco
 
-El foco recorre los elementos en el **orden en que aparecen en el HTML** (2.4.3, A). Si con CSS has cambiado el orden visual (con `order` en Flexbox, colocando elementos en Grid o con `flex-direction: row-reverse`), el foco saltará de un sitio a otro sin sentido. La solución es cambiar el orden en el HTML.
+El foco recorre los elementos en el mismo orden en que aparecen en el HTML (2.4.3, A). Si con CSS has cambiado el orden en el que se ven, ya sea con la propiedad `order` de Flexbox, colocando los elementos en otra posición con Grid o con `flex-direction: row-reverse`, el foco saltará de un sitio a otro de la pantalla sin ningún sentido para quien lo sigue. La solución, de nuevo, es cambiar el orden en el HTML.
 
-El atributo **`tabindex`** se usa muy poco:
+El atributo `tabindex` sirve para alterar ese recorrido, y conviene usarlo muy poco. Con `tabindex="0"` un elemento que no es interactivo pasa a recibir el foco, aunque si te ves en la necesidad de usarlo, casi siempre es porque ese elemento debería haber sido un `<button>` o un `<a>`. Con `tabindex="-1"` se puede enviar el foco a un elemento desde JavaScript sin que el tabulador lo recorra, algo que usarás en Angular. Lo que no debes hacer nunca es darle un valor positivo, como `tabindex="3"`, porque rompe el orden natural de toda la página.
 
-- `tabindex="0"` hace que un elemento que no es interactivo pueda recibir el foco. Si lo necesitas, casi siempre es porque deberías haber usado un `<button>` o un `<a>`.
-- `tabindex="-1"` permite enviar el foco a un elemento con JavaScript, pero el tabulador se lo salta. Lo usarás en Angular.
-- **Nunca uses valores positivos** (`tabindex="3"`), porque rompen el orden natural de toda la página.
-
-Comprueba también que no hay **trampas**: el foco tiene que poder salir de cualquier componente con el teclado (2.1.2, A).
+Por último, asegúrate de que no hay trampas de foco, es decir, de que el foco puede salir con el teclado de cualquier componente en el que entre (2.1.2, A).
 
 ## Saltar al contenido
 
-Si cada pantalla empieza con una cabecera y un menú de seis enlaces, quien usa el teclado tiene que pulsar siete veces el tabulador en cada pantalla para llegar al contenido. El **enlace para saltar al contenido** lo evita (2.4.1, A). Es el primer elemento del `<body>`, está oculto hasta que recibe el foco y lleva al `<main>`:
+Si cada pantalla empieza con una cabecera y un menú de seis enlaces, quien usa el teclado tiene que pulsar siete veces el tabulador en cada pantalla antes de llegar a lo que le interesa. El enlace para saltar al contenido evita esa repetición (2.4.1, A). Es el primer elemento del `<body>`, permanece oculto hasta que recibe el foco y lleva directamente al `<main>`:
 
 ```html
 <body>
@@ -83,11 +75,11 @@ Si cada pantalla empieza con una cabecera y un menú de seis enlaces, quien usa 
 }
 ```
 
-Para comprobarlo, abre la pantalla y pulsa una vez el tabulador: tiene que aparecer el enlace, y al pulsar Intro, el siguiente tabulador tiene que llevarte al primer elemento del contenido.
+Para comprobar que funciona, abre la pantalla y pulsa una vez el tabulador, de modo que aparezca el enlace. Al pulsar Intro, el siguiente tabulador tiene que llevarte al primer elemento del contenido principal.
 
-??? info "Para saber más: el foco en móvil y con otros periféricos"
+??? info "Para saber más: el foco en el móvil y con otros periféricos"
 
-    En el móvil, los lectores de pantalla (VoiceOver y TalkBack) se manejan deslizando el dedo, y recorren la página en el mismo orden que el tabulador. Por eso un orden de HTML correcto sirve también ahí. Muchas personas conectan un teclado físico a la tableta, o usan el control por voz, que se apoya en los nombres de los botones y los enlaces: si un botón dice "Reservar", la persona dice "pulsar Reservar". Si su nombre real es otro, no funciona.
+    En el móvil, los lectores de pantalla (VoiceOver y TalkBack) se manejan deslizando el dedo, y recorren la página en el mismo orden que el tabulador, así que un orden de HTML correcto sirve también ahí. Además, muchas personas conectan un teclado físico a la tableta o usan el control por voz, que se apoya en los nombres de los botones y de los enlaces. Si un botón se ve con el texto «Reservar», la persona dirá «pulsar Reservar», y si el nombre real del botón es otro distinto, la orden no funcionará.
 
 ## Antes de seguir
 

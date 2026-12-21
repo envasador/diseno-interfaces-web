@@ -1,35 +1,26 @@
 # 2. Las WCAG 2.2 y cómo leerlas
 
-Las **WCAG** (Web Content Accessibility Guidelines, pautas de accesibilidad para el contenido web) son la referencia común para saber si una web es accesible. Las publica el W3C, el mismo organismo que define el HTML y el CSS, y la versión actual es la **2.2**, de octubre de 2023 (RA5-c). Son las pautas que citan las leyes: cuando una empresa dice que su web cumple la normativa, quiere decir que cumple las WCAG en el nivel AA.
+Las **WCAG** (Web Content Accessibility Guidelines, en español pautas de accesibilidad para el contenido web) son la referencia común que se usa en todo el mundo para saber si una web es accesible. Las publica el W3C, el mismo organismo que define el HTML y el CSS, y la versión actual es la 2.2, de octubre de 2023 (RA5-c). Son también las pautas a las que remiten las leyes, de modo que cuando una empresa dice que su web cumple la normativa de accesibilidad, lo que quiere decir es que cumple las WCAG en el nivel AA. Te conviene saber cómo están organizadas y cómo se lee cada uno de sus criterios, porque en tu auditoría tendrás que citar el criterio que incumple cada fallo que encuentres.
 
 ![Estructura de las WCAG: cuatro principios, pautas dentro de cada principio y criterios de conformidad con nivel A, AA o AAA](img/orbita4_02_esquema_wcag.svg)
 
 ## Cuatro principios
 
-Las WCAG se organizan en cuatro principios, que se recuerdan con las siglas **POUR**:
+Las WCAG se organizan en cuatro principios, que se suelen recordar por sus siglas en inglés, **POUR**. El primero dice que la información tiene que ser **perceptible**, es decir, que tiene que poder percibirse por algún sentido; una imagen que da información necesita un texto alternativo para quien no la ve, y un texto sin el contraste suficiente sencillamente no existe para muchas personas. El segundo pide que la interfaz sea **operable**, de forma que todo lo que se puede hacer con el ratón se pueda hacer también con el teclado, con tiempo suficiente y sin animaciones que provoquen mareos o convulsiones. El tercero pide que sea **comprensible**, con textos que se entienden, una interfaz que se comporta de forma predecible y ayuda para evitar y corregir los errores. Y el cuarto pide que sea **robusta**, con un código correcto que diga qué es cada cosa, para que los navegadores y los productos de apoyo lo interpreten bien hoy y dentro de unos años.
 
-1. **Perceptible.** La información tiene que poder percibirse por algún sentido. Si una imagen da información, necesita un texto alternativo, y si un texto no tiene contraste suficiente, para muchas personas no existe.
-2. **Operable.** Todo lo que se puede hacer con el ratón se tiene que poder hacer con el teclado, con tiempo suficiente y sin provocar convulsiones ni marear.
-3. **Comprensible.** El texto se entiende, la interfaz se comporta de forma predecible y ayuda a evitar y corregir errores.
-4. **Robusto.** El código es correcto y dice qué es cada cosa, para que los navegadores y los productos de apoyo lo interpreten bien hoy y dentro de unos años.
+## Pautas, criterios y niveles
 
-## Pautas y criterios
+Dentro de cada principio hay varias **pautas**, que son objetivos generales (por ejemplo, la pauta 2.1 dice que toda la funcionalidad tiene que estar disponible desde el teclado), y dentro de cada pauta hay **criterios de conformidad**, que son lo que de verdad se comprueba. Cada criterio tiene un número de tres cifras, que corresponden al principio, a la pauta y al propio criterio, y un nivel, que puede ser A, AA o AAA.
 
-Dentro de cada principio hay **pautas** (por ejemplo, la 2.1 dice que toda la funcionalidad tiene que estar disponible desde el teclado) y dentro de cada pauta hay **criterios de conformidad**, que son lo que se comprueba. Cada criterio tiene un número de tres cifras (principio, pauta y criterio) y un **nivel**:
+El nivel A recoge lo imprescindible, de modo que si una web no lo cumple hay personas que directamente no pueden usarla. El nivel AA es el que exige la ley y el que vas a usar como objetivo en tu auditoría. El nivel AAA es el más exigente, y el propio W3C reconoce que no se puede pedir a una web completa porque algunos de sus criterios no se pueden cumplir con cualquier tipo de contenido, así que lo usarás como objetivo solo donde puedas, por ejemplo en el contraste del texto de lectura. Para cumplir un nivel hay que cumplir todos sus criterios y también los de los niveles inferiores.
 
-| Nivel | Qué significa | En este módulo |
-|---|---|---|
-| **A** | Lo imprescindible. Si no se cumple, hay personas que no pueden usar la web | Obligatorio |
-| **AA** | Lo que exige la ley | Obligatorio, es el objetivo de la auditoría |
-| **AAA** | El nivel más alto. No se puede exigir a una web completa, porque algunos criterios no se pueden cumplir con cualquier contenido | Objetivo en lo que puedas, por ejemplo en el contraste del texto |
-
-Para cumplir un nivel hay que cumplir todos sus criterios y los de los niveles inferiores. Estos niveles son la versión actual de lo que en las primeras pautas se llamaban **puntos de verificación de prioridad** 1, 2 y 3, y los vas a usar para ordenar los fallos que encuentres en tu auditoría: primero se corrigen los de nivel A (RA5-d).
+Estos niveles son la versión actual de lo que en las primeras pautas, a finales de los noventa, se llamaban **puntos de verificación de prioridad** 1, 2 y 3. Te van a servir para ordenar los fallos que encuentres, porque lo lógico es corregir primero los de nivel A, que impiden usar la aplicación, y después los de AA (RA5-d).
 
 ## Cómo leer un criterio
 
-Cada criterio se escribe de forma que se pueda comprobar con un sí o un no. Por ejemplo, el criterio **2.4.7 Foco visible (AA)** dice que cualquier interfaz que se maneje con el teclado tiene un modo de funcionamiento en el que el indicador del foco es visible. Para entender por qué existe y cómo se cumple, el W3C publica para cada criterio una página **"Understanding"** con la intención, ejemplos y técnicas, y una **referencia rápida** ("How to Meet WCAG") en la que puedes filtrar por nivel y por tema. Están en inglés, y por eso en estos apuntes vas a usar también **accesible.es**, que resume en español lo más importante de cada tema y te indica qué criterio lo pide.
+Cada criterio está redactado para que se pueda comprobar con un sí o un no. El criterio **2.4.7 Foco visible**, por ejemplo, es de nivel AA y dice que cualquier interfaz que se maneje con el teclado tiene que tener un modo de funcionamiento en el que se vea el indicador del foco. Como la redacción oficial es bastante seca, el W3C publica para cada criterio una página llamada *Understanding*, que explica por qué existe, a quién ayuda y qué técnicas sirven para cumplirlo, y una referencia rápida (*How to Meet WCAG*) en la que puedes filtrar los criterios por nivel y por tema. Las dos están en inglés, y por eso en estos apuntes vas a usar también accesible.es, que resume en español lo más importante de cada tema e indica qué criterio lo pide.
 
-Estos son los criterios que más vas a usar en la auditoría de tu maqueta:
+No hace falta que te aprendas los criterios de memoria. En la auditoría de tu maqueta vas a usar sobre todo los de esta tabla, y puedes tenerla a mano mientras revisas:
 
 | Criterio | Nivel | Qué se comprueba | Apartado |
 |---|---|---|---|
@@ -48,24 +39,19 @@ Estos son los criterios que más vas a usar en la auditoría de tu maqueta:
 
 ??? info "Para saber más: qué trajo la versión 2.2"
 
-    La 2.2 añadió nueve criterios a la 2.1, varios pensados para personas con baja visión, con diversidad funcional cognitiva o que usan pantallas táctiles. Los más relacionados con tu maqueta son **2.4.11 Foco no oculto (mínimo)**, que pide que el elemento con el foco no quede tapado por una cabecera fija o un aviso de cookies; **2.5.8 Tamaño del objetivo (mínimo)**, con un mínimo de 24 × 24 píxeles (la recomendación para el móvil es 44 × 44), y **3.3.8 Autenticación accesible (mínimo)**, que pide no obligar a resolver acertijos ni a copiar códigos a mano para iniciar sesión. Además, eliminó el criterio 4.1.1 (Procesamiento), porque los navegadores actuales ya corrigen los errores de sintaxis que antes causaban problemas.
+    La versión 2.2 añadió nueve criterios a la 2.1, varios de ellos pensados para personas con baja visión, con diversidad funcional cognitiva o que usan pantallas táctiles. Los que más tienen que ver con tu maqueta son el **2.4.11 Foco no oculto (mínimo)**, que pide que el elemento que tiene el foco no quede tapado por una cabecera fija o por un aviso de cookies; el **2.5.8 Tamaño del objetivo (mínimo)**, que fija un mínimo de 24 × 24 píxeles para lo que se puede pulsar (la recomendación para el móvil es 44 × 44), y el **3.3.8 Autenticación accesible (mínimo)**, que pide no obligar a nadie a resolver acertijos ni a copiar códigos a mano para iniciar sesión. Además, la 2.2 eliminó el criterio 4.1.1 (Procesamiento), porque los navegadores actuales ya corrigen por su cuenta los errores de sintaxis que antes causaban problemas a los lectores de pantalla.
 
 ??? info "Para saber más: hacia dónde van las pautas, la WCAG 3"
 
-    El W3C lleva varios años preparando la siguiente versión, la **WCAG 3**. Todavía es un **borrador de trabajo** (el último es de septiembre de 2026) y el propio W3C avisa de que sus requisitos van a cambiar, así que no se puede usar para auditar ni la cita ninguna ley. Calcula que tardará todavía unos años en ser un estándar, y cuando lo sea, la 2.2 seguirá vigente durante un tiempo para que la transición sea gradual.
+    El W3C lleva varios años preparando la siguiente versión, la **WCAG 3**. Todavía es un borrador de trabajo (el último es de septiembre de 2026) y el propio W3C avisa de que sus requisitos van a cambiar, así que no se puede usar para auditar y ninguna ley la cita. Calcula que tardará todavía unos años en convertirse en estándar, y cuando lo haga, la 2.2 seguirá vigente durante un tiempo para que la transición sea gradual.
 
-    Estas son las ideas que ya se ven en el borrador y que te ayudan a entender hacia dónde va la accesibilidad:
+    Aun así, el borrador ya deja ver hacia dónde va la accesibilidad. Para empezar, cambia el significado de las siglas, que pasan a ser *W3C Accessibility Guidelines*, porque las pautas ya no se limitan al contenido web y abarcan también las aplicaciones móviles, los dispositivos que se llevan puestos y otras tecnologías nuevas. También cambia la forma de medir, ya que desaparecen los niveles A, AA y AAA y en su lugar se proponen unos requisitos básicos que hay que cumplir siempre, otros complementarios que suben la calidad y unas aserciones, que son compromisos de proceso que una organización declara y documenta (por ejemplo, haber hecho pruebas con personas usuarias). Muchos requisitos se escriben pensando en lo que tiene que conseguir la persona, de modo que se valora la experiencia completa de una tarea, como tu happy path, además de cada página por separado, y la accesibilidad cognitiva (el lenguaje claro, la ayuda para evitar errores o los procesos que no obligan a recordar) recibe mucha más atención que en la 2.2.
 
-    - **Cambia el nombre.** Las siglas pasan a significar *W3C Accessibility Guidelines*, porque abarcan también las aplicaciones móviles, los dispositivos que se llevan puestos y otras tecnologías nuevas.
-    - **Cambia la forma de medir.** Los niveles A, AA y AAA desaparecen. En su lugar se proponen **requisitos básicos**, que hay que cumplir siempre, **requisitos complementarios**, que suben la calidad, y **aserciones**, que son compromisos de proceso que una organización declara y documenta (por ejemplo, haber hecho pruebas con personas usuarias).
-    - **Centrada en las tareas.** Muchos requisitos se escriben pensando en lo que tiene que conseguir la persona, y se valora la experiencia completa de una tarea, como tu happy path, además de cada página por separado.
-    - **Más atención a la accesibilidad cognitiva**: lenguaje claro, ayuda para evitar errores y procesos que no obliguen a recordar.
-
-    Lo que aprendes con la 2.2 te va a servir igual, porque las necesidades de las personas son las mismas. Lo que cambia es cómo se organizan los requisitos y cómo se demuestra que se cumplen.
+    Lo que aprendas con la 2.2 te va a seguir sirviendo, porque las necesidades de las personas son las mismas. Lo que cambia es la manera de organizar los requisitos y de demostrar que se cumplen.
 
 ## Accesibilidad en equipo
 
-En un equipo, la accesibilidad es tarea de todas las personas. Quien diseña decide contrastes, tamaños y orden de lectura; quien maqueta elige las etiquetas y el foco, y quien escribe los textos decide si se entienden. Por eso las empresas suelen fijar un **nivel de conformidad** como acuerdo del equipo, igual que el presupuesto de peso, y revisarlo antes de cada entrega. En tu proyecto ese acuerdo es **AA en todas las pantallas del happy path**.
+En un equipo de desarrollo la accesibilidad es tarea de todas las personas. Quien diseña decide los contrastes, los tamaños y el orden de lectura, quien maqueta elige las etiquetas y se ocupa del foco, y quien escribe los textos decide si se entienden. Por eso las empresas suelen fijar un nivel de conformidad como un acuerdo de todo el equipo, igual que hacen con el presupuesto de peso, y lo revisan antes de cada entrega. En tu proyecto ese acuerdo es el **nivel AA en todas las pantallas del happy path**.
 
 ## Antes de seguir
 
