@@ -13,3 +13,6 @@ __pycache__/
 # Propuestas del profesor, solo local
 docs/orbitas/orbita6/sesiones/
 docs/orbitas/orbita4/sesiones/
+
+# Sesiones semanales, solo para el profesor
+docs/orbitas/*/sesiones/semana*.md
