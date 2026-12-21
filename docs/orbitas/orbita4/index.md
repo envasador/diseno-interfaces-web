@@ -1,11 +1,28 @@
+# Órbita 4 — Diseñar para todas las personas
+
+**RA principales:** RA5 (criterios a, b, c, d, f y g) y RA4 (criterio a) · **Entrega de la primera parte:** lunes 11 de enero
+
+Una aplicación es accesible cuando cualquier persona puede usarla, sea cual sea la forma en que accede a ella: escuchándola con un lector de pantalla, solo con el teclado, con la letra muy grande, con poca luz o con una sola mano. En esta órbita vas a comprobar si tu aplicación lo consigue, a corregir lo que falle y a dejarlo documentado.
+
+La idea que recorre toda la órbita es que **la accesibilidad es una propiedad del sistema de diseño**. Si el componente del botón tiene un foco visible y un buen contraste, todos los botones de la aplicación lo tendrán, y si un token de color no llega al mínimo, se corrige una vez y se arregla en todas las pantallas.
+
+La órbita tiene dos partes:
+
+- **Primera parte (antes de Navidad): auditar tu maqueta.** Vas a revisar tu maqueta, primero a mano y después con herramientas, a corregir lo que falle y a documentarlo en un archivo `ACCESIBILIDAD.md`. Te centrarás en lo que se resuelve con HTML y CSS.
+- **Segunda parte (en el proyecto de Angular): accesibilidad de lo interactivo.** Cuando tu aplicación tenga componentes que cambian con JavaScript, verás ARIA, la gestión del foco al cambiar de vista, los avisos dinámicos, la multimedia accesible y la prueba con un lector de pantalla.
+
+Como guía rápida en español vas a usar [accesible.es](https://accesible.es/), que resume las pautas por temas. Cada apartado te indica qué páginas revisar.
+
 ---
-hide:
-  - navigation
-  - toc
----
 
-# Próximamente
+## Apartados de la primera parte
 
-Este contenido estará disponible en breve.
+1. [Por qué la accesibilidad es una propiedad del sistema](01_accesibilidad_sistema.md)
+2. [Las WCAG 2.2 y cómo leerlas](02_wcag.md)
+3. [Revisar lo que ya has maquetado](03_revisar_maqueta.md)
+4. [Teclado y foco](04_teclado_foco.md)
+5. [Color, tamaño y preferencias de cada persona](05_color_preferencias.md)
+6. [Multimedia y ecodiseño](06_multimedia_ecodiseno.md)
+7. [Auditar con herramientas y documentar](07_auditar.md)
 
-[Volver al inicio](../../index.md){ .md-button .md-button--primary }
+El trabajo se organiza en la [hoja de ruta](00_hoja_de_ruta.md) y se entrega con la [práctica de la Órbita 4](../../proyectos/orbita4/enunciado.md). Lo que hagas aquí es el punto de partida de la segunda parte, así que guarda bien tu `ACCESIBILIDAD.md`.

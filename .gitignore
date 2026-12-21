@@ -9,3 +9,7 @@ mkdocs.local.yml
 local_hooks.py
 __pycache__/
 
+
+# Propuestas del profesor, solo local
+docs/orbitas/orbita6/sesiones/
+docs/orbitas/orbita4/sesiones/

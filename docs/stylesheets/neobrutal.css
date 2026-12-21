@@ -436,3 +436,13 @@ body,
 [data-md-color-scheme="slate"] ::-webkit-scrollbar-thumb:hover {
   background: #666;
 }
+
+/* Aviso de enlace externo: oculto en pantalla, lo lee el lector */
+.enlace-externo__aviso {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

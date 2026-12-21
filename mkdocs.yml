@@ -29,6 +29,9 @@ theme:
     - content.code.copy
   font: false
 
+extra_javascript:
+  - javascripts/enlaces-externos.js
+
 extra_css:
   - https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap
   - stylesheets/neobrutal.css
@@ -96,16 +99,16 @@ nav:
     - "Anexo: JavaScript, React y Angular": orbitas/orbita3/anexo_frameworks.md
 
   - Órbita 4:
-    - Resumen y entregables: orbitas/orbita4/index.md
-    - 1. Accesibilidad como propiedad del sistema: orbitas/orbita4/01_accesibilidad_sistema.md
-    - 2. WCAG 2.2 — principios y criterios: orbitas/orbita4/02_wcag.md
-    - 3. HTML semántico y estructura: orbitas/orbita4/03_html_accesible.md
-    - 4. ARIA — roles, estados y propiedades: orbitas/orbita4/04_aria.md
-    - 5. Navegación por teclado y gestión del foco: orbitas/orbita4/05_teclado_foco.md
+    - Resumen: orbitas/orbita4/index.md
+    - Hoja de ruta: orbitas/orbita4/00_hoja_de_ruta.md
+    - "Práctica: auditar la accesibilidad": proyectos/orbita4/enunciado.md
+    - 1. Por qué la accesibilidad es una propiedad del sistema: orbitas/orbita4/01_accesibilidad_sistema.md
+    - 2. Las WCAG 2.2 y cómo leerlas: orbitas/orbita4/02_wcag.md
+    - 3. Revisar lo que ya has maquetado: orbitas/orbita4/03_revisar_maqueta.md
+    - 4. Teclado y foco: orbitas/orbita4/04_teclado_foco.md
+    - "5. Color, tamaño y preferencias de cada persona": orbitas/orbita4/05_color_preferencias.md
     - 6. Multimedia y ecodiseño: orbitas/orbita4/06_multimedia_ecodiseno.md
-    - 7. Multimedia accesible: orbitas/orbita4/07_multimedia_accesible.md
-    - 8. Comunicación clara y microcopy: orbitas/orbita4/08_microcopy.md
-    - 9. Herramientas de auditoría: orbitas/orbita4/09_herramientas.md
+    - 7. Auditar con herramientas y documentar: orbitas/orbita4/07_auditar.md
 
   - Órbita 5:
     - Resumen y entregables: orbitas/orbita5/index.md

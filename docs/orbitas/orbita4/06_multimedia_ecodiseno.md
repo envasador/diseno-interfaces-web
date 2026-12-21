@@ -1,6 +1,8 @@
 # 6. Multimedia y ecodiseño
 
-En casi cualquier página web, lo que más pesa son las imágenes, los vídeos y las fuentes, muy por encima del HTML y del CSS. Tu hoja de estilos completa puede ocupar 10 KB, y una sola foto de la pista sacada con el móvil y subida tal cual, 4 MB. Esa foto la descarga Lucía cada vez que abre la aplicación desde el polideportivo, donde la cobertura es regular, y cada megabyte le cuesta tiempo, datos y batería. En este apartado vas a aprender a elegir el formato de cada archivo, a prepararlo y a integrarlo para que pese lo mínimo, y a usarlo respetando los derechos de quien lo creó (RA3, RA4).
+En casi cualquier página web, lo que más pesa son las imágenes, los vídeos y las fuentes, muy por encima del HTML y del CSS. Tu hoja de estilos completa puede ocupar 10 KB, y una sola foto de la pista sacada con el móvil y subida tal cual, 4 MB. Quien abre la aplicación con poca cobertura descarga esa foto cada vez, y cada megabyte le cuesta tiempo, datos y batería. En este apartado vas a aprender a elegir el formato de cada archivo, a prepararlo y a integrarlo para que pese lo mínimo, y a usarlo respetando los derechos de quien lo creó (RA3, RA4).
+
+En la auditoría de esta primera parte vas a usarlo para revisar las imágenes de tu maqueta (formato, tamaño, peso, `alt` y licencias). El vídeo y el audio los necesitarás en el proyecto de Angular.
 
 Es también el apartado en el que más pesa el **ecodiseño**. Las Web Sustainability Guidelines del W3C (**WSG**) dedican varios criterios a la multimedia, y todos coinciden con lo que hace que una aplicación cargue rápido para todo el mundo.
 
@@ -8,11 +10,11 @@ Es también el apartado en el que más pesa el **ecodiseño**. Las Web Sustainab
 
 ## Por qué importa el peso
 
-El **peso** de una página es todo lo que el navegador tiene que descargar para mostrarla, y afecta a tus personas de tres formas: al **tiempo** que tardan en ver la pantalla, a los **datos** de su tarifa y a la **energía** que consumen su móvil, las antenas y los servidores. En la Órbita 1 anotaste la conexión de cada persona, y ahora ese dato decide: **la persona con peor conexión marca el peso máximo de tu aplicación**.
+El **peso** de una página es todo lo que el navegador tiene que descargar para mostrarla, y afecta a quien la usa de tres formas: al **tiempo** que tardan en ver la pantalla, a los **datos** de su tarifa y a la **energía** que consumen su móvil, las antenas y los servidores. Por eso **la persona con peor conexión marca el peso máximo de tu aplicación**.
 
-Por eso conviene fijar un **presupuesto de peso** antes de maquetar, un límite que no se puede superar. Para el polideportivo, pensando en Lucía, sería razonable que ninguna pantalla pase de 500 KB y ninguna imagen de 150 KB. El número depende de tu proyecto, y lo importante es que sepas explicar de dónde sale. En un equipo, el presupuesto es además un acuerdo que todos respetan: si alguien quiere añadir una imagen grande, tiene que quitar peso de otro sitio.
+Por eso conviene fijar un **presupuesto de peso** antes de maquetar, un límite que no se puede superar. Para una aplicación que se usa desde el móvil, sería razonable que ninguna pantalla pase de 500 KB y ninguna imagen de 150 KB. El número depende de tu proyecto, y lo importante es que sepas explicar de dónde sale. En un equipo, el presupuesto es además un acuerdo que todos respetan: si alguien quiere añadir una imagen grande, tiene que quitar peso de otro sitio.
 
-Para saber cuánto pesa una pantalla, abre la pestaña **Red** del inspector, marca **Desactivar caché** y recarga. Abajo verás el total, y puedes simular una conexión lenta para ver la pantalla como la vería Lucía.
+Para saber cuánto pesa una pantalla, abre la pestaña **Red** del inspector, marca **Desactivar caché** y recarga. Abajo verás el total, y puedes simular una conexión lenta para ver la pantalla como la vería alguien con poca cobertura.
 
 ## Formatos de imagen
 
@@ -41,7 +43,7 @@ Las imágenes también son parte de tu sistema visual (RA3-h): usa las proporcio
 
 ## Imágenes en el HTML
 
-Recuerda los atributos que viste en el repaso de HTML5 (`alt`, `width`, `height`) y añade los que deciden cuándo se carga cada imagen:
+Además de `alt`, `width` y `height`, una imagen puede llevar atributos que deciden cuándo se carga cada imagen:
 
 ```html
 <img src="img/pista-padel-2-800.webp"
@@ -53,7 +55,7 @@ Recuerda los atributos que viste en el repaso de HTML5 (`alt`, `width`, `height`
      loading="lazy">
 ```
 
-- **`loading="lazy"`** solo descarga la imagen cuando va a aparecer en pantalla. En un listado de diez pistas, si Lucía ve tres, las otras siete no se descargan. No lo uses en la imagen principal de la pantalla.
+- **`loading="lazy"`** solo descarga la imagen cuando va a aparecer en pantalla. En un listado de diez pistas, si en pantalla caben tres, las otras siete no se descargan. No lo uses en la imagen principal de la pantalla.
 - **`srcset`** ofrece la misma imagen en varios tamaños, y **`sizes`** dice cuánto ocupará en pantalla. Con esos datos, el navegador descarga la más pequeña que se vea nítida.
 
 ??? info "Para saber más: `<picture>` y `fetchpriority`"
@@ -92,7 +94,7 @@ El vídeo es lo más pesado de la web, así que antes de añadir uno pregúntate
 </video>
 ```
 
-`controls` muestra los controles del navegador, `preload="none"` no descarga nada hasta que se pulsa y `poster` muestra una imagen mientras tanto. Los subtítulos (`<track>`) los verás en el apartado de multimedia accesible. Las **WSG** piden **no reproducir vídeo de forma automática**: gasta datos que nadie ha pedido, distrae y molesta. El audio funciona igual con `<audio controls preload="none">`, y si tiene información, necesita una transcripción.
+`controls` muestra los controles del navegador, `preload="none"` no descarga nada hasta que se pulsa y `poster` muestra una imagen mientras tanto. Los subtítulos (`<track>`) los verás en la segunda parte de la órbita, con el proyecto de Angular. Las **WSG** piden **no reproducir vídeo de forma automática**: gasta datos que nadie ha pedido, distrae y molesta. El audio funciona igual con `<audio controls preload="none">`, y si tiene información, necesita una transcripción.
 
 Si el vídeo está en YouTube, su `<iframe>` carga mucho código aunque nadie lo reproduzca. Añádele `loading="lazy"` o, mejor, muestra una imagen con un enlace al vídeo.
 
@@ -130,13 +132,13 @@ Que una imagen aparezca en un buscador no significa que puedas usarla: **toda ob
 | **ND** | No puedes modificarla |
 | **CC0** | Puedes usarla como quieras |
 
-Bancos como Unsplash o Pexels tienen sus propias licencias, y Openverse busca imágenes con licencias abiertas. Anota en el `README.md` **de dónde sale cada archivo, quién es su autor y con qué licencia lo usas**, igual que hiciste con los iconos en la Órbita 2. Si generas una imagen con IA, anótalo en el `CHANGELOG.md`.
+Bancos como Unsplash o Pexels tienen sus propias licencias, y Openverse busca imágenes con licencias abiertas. Anota en el `README.md` **de dónde sale cada archivo, quién es su autor y con qué licencia lo usas**. Si generas una imagen con IA, anótalo en el `CHANGELOG.md`.
 
 ## Antes de seguir
 
 Revisa la multimedia de tu pantalla principal:
 
-1. Tienes un **presupuesto de peso** basado en tus personas, y la pantalla lo cumple.
+1. Tienes un **presupuesto de peso** justificado, y la pantalla lo cumple.
 2. Las fotos están en **AVIF o WebP**, al doble de su tamaño como mucho y comprimidas.
 3. Los iconos son **SVG optimizados**.
 4. Las imágenes tienen **`alt`, `width` y `height`**, y las que no se ven al abrir la pantalla, `loading="lazy"`.
