@@ -9,7 +9,7 @@ Bienvenido a la sección de proyectos. Aquí encontrarás los enunciados, recurs
 | [Proyecto 1](orbita1/enunciado.md) | Diseñar para que funcione (Órbita 1) | Octubre      |
 | [Proyecto 2](orbita2/enunciado.md) | Diseñar para que se entienda (Órbita 2) | Noviembre    |
 | [Proyecto 3](orbita3/enunciado.md) | Maquetar para dar forma (Órbita 3) | Por confirmar |
-| [Proyecto 4](orbita4/enunciado.md) | Auditar la accesibilidad (Órbita 4) | 11 de enero |
+| [Proyecto 4](orbita4/enunciado.md) | Primer contacto con la accesibilidad (Órbita 4) | 11 de enero |
 
 ## Criterios de evaluación
 

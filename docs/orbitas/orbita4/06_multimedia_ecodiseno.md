@@ -2,7 +2,7 @@
 
 En casi cualquier página web, lo que más pesa son las imágenes, los vídeos y las fuentes, muy por encima del HTML y del CSS. Tu hoja de estilos completa puede ocupar 10 KB, y una sola foto de la pista sacada con el móvil y subida tal cual, 4 MB. Quien abre la aplicación con poca cobertura descarga esa foto cada vez, y cada megabyte le cuesta tiempo, datos y batería. En este apartado vas a aprender a elegir el formato de cada archivo, a prepararlo y a integrarlo para que pese lo mínimo, y a usarlo respetando los derechos de quien lo creó (RA3, RA4).
 
-En la auditoría de esta primera parte vas a usarlo para revisar las imágenes de tu maqueta (formato, tamaño, peso, `alt` y licencias). El vídeo y el audio los necesitarás en el proyecto de Angular.
+En el método completo vas a usarlo para revisar las imágenes de tu maqueta (formato, tamaño, peso, `alt` y licencias). El vídeo y el audio los necesitarás en el proyecto de Angular.
 
 Es también el apartado en el que más pesa el **ecodiseño**. Las Web Sustainability Guidelines del W3C (**WSG**) dedican varios criterios a la multimedia, y todos coinciden con lo que hace que una aplicación cargue rápido para todo el mundo.
 

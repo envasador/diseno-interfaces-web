@@ -32,7 +32,7 @@ Una web accesible tiene que funcionar bien con distintos navegadores y tecnolog�
 
 ??? info "Para saber más: un primer contacto con el lector de pantalla"
 
-    La prueba con un lector de pantalla la harás en la segunda parte de la órbita, con el proyecto de Angular, pero nada te impide empezar ya. En Windows puedes instalar **NVDA**, que es gratuito, y en macOS puedes activar **VoiceOver** con Cmd + F5. Abre tu pantalla principal, recórrela con el tabulador y escucha lo que dice el lector de cada elemento. Después prueba a saltar de encabezado en encabezado, con la tecla H en NVDA o con el rotor de VoiceOver (Ctrl + Opción + U). Es la mejor forma de entender para qué sirve todo lo que has revisado en esta órbita.
+    Esta prueba forma parte de la práctica de la órbita. En Windows puedes instalar **NVDA**, que es gratuito, y en macOS puedes activar **VoiceOver** con Cmd + F5. Abre tu pantalla principal, recórrela con el tabulador y escucha lo que dice el lector de cada elemento. Después prueba a saltar de encabezado en encabezado, con la tecla H en NVDA o con el rotor de VoiceOver (Ctrl + Opción + U). Es la mejor forma de entender para qué sirve todo lo que has revisado en esta órbita.
 
 ## Ordenar y corregir
 

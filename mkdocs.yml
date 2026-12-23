@@ -101,7 +101,7 @@ nav:
   - Órbita 4:
     - Resumen: orbitas/orbita4/index.md
     - Hoja de ruta: orbitas/orbita4/00_hoja_de_ruta.md
-    - "Práctica: auditar la accesibilidad": proyectos/orbita4/enunciado.md
+    - "Práctica: primer contacto con la accesibilidad": proyectos/orbita4/enunciado.md
     - 1. Por qué la accesibilidad es una propiedad del sistema: orbitas/orbita4/01_accesibilidad_sistema.md
     - 2. Las WCAG 2.2 y cómo leerlas: orbitas/orbita4/02_wcag.md
     - 3. Revisar lo que ya has maquetado: orbitas/orbita4/03_revisar_maqueta.md

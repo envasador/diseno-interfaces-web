@@ -1,9 +1,45 @@
 # Órbita 4 — Diseñar para todas las personas
-## Hoja de ruta de la primera parte
+## Hoja de ruta
 
-Auditar la accesibilidad de una aplicación es revisarla con un método, corregir lo que falla y dejar constancia de todo. En esta primera parte vas a hacerlo con tu maqueta en siete pasos, y lo entregarás con la práctica de la órbita el lunes 11 de enero. **Respeta el orden**: primero se revisa a mano y después se pasan las herramientas, porque las herramientas solo encuentran una parte de los problemas.
+La órbita tiene dos partes. La primera es una **toma de contacto** que se entrega el lunes 11 de enero: usas tu maqueta como la usan otras personas, anotas lo que encuentras y no corriges nada todavía. La segunda es el siguiente proyecto, donde aplicas el **método completo** para auditar, corregir y documentar la accesibilidad de tu aplicación.
 
-![Hoja de ruta de la primera parte de la Órbita 4 en siete pasos](img/orbita4_00_esquema_hoja_de_ruta.svg)
+## Primera parte: toma de contacto
+
+Esta parte se empieza en clase el lunes 21 de diciembre y se entrega el lunes 11 de enero con la [práctica de la órbita](../../proyectos/orbita4/enunciado.md). Calcula unas tres horas en total.
+
+### Teclado
+
+Deja el ratón a un lado y recorre dos pantallas de tu happy path con el tabulador. Fíjate en si llegas a todo lo que se puede pulsar, en si ves dónde está el foco y en si el orden tiene sentido.
+
+Apuntes: [4. Teclado y foco](04_teclado_foco.md).
+
+### Lector de pantalla
+
+Escucha tu pantalla principal con NVDA o con VoiceOver (o con el lector de tu móvil) durante unos 15 minutos y anota qué anuncia de los encabezados, los enlaces, las imágenes y los formularios. Es la prueba que más sorprende, y nada de lo que encuentres tiene que corregirse todavía.
+
+Apuntes: [7. Auditar con herramientas y documentar](07_auditar.md).
+
+### Herramientas automáticas
+
+Pasa axe DevTools y Lighthouse a la pantalla principal, en modo claro y en modo oscuro, y revisa al menos dos avisos con su criterio de las WCAG. Compara lo que encuentran con lo que notaste con el teclado y con el lector.
+
+Apuntes: [2. Las WCAG 2.2 y cómo leerlas](02_wcag.md) y [7. Auditar con herramientas y documentar](07_auditar.md).
+
+### Una web real
+
+Recorre durante cinco minutos con el teclado la página principal de un servicio que uses, pásale axe DevTools y apunta tres fallos con su criterio y su nivel.
+
+### Conclusión
+
+Cierra el `ACCESIBILIDAD.md` con un párrafo sobre lo que te ha sorprendido, lo que hace bien tu aplicación y lo que cambiarías primero.
+
+---
+
+## Segunda parte: el método completo
+
+En el siguiente proyecto vas a auditar tu aplicación entera, a corregirla en el sistema de diseño y a documentar cada cambio, partiendo del `ACCESIBILIDAD.md` de la toma de contacto. Estos son los siete pasos. **Respeta el orden**: primero se revisa a mano y después se pasan las herramientas, porque las herramientas solo encuentran una parte de los problemas.
+
+![Hoja de ruta del método completo de la Órbita 4 en siete pasos](img/orbita4_00_esquema_hoja_de_ruta.svg)
 
 ### Paso 1: Prepara la auditoría
 
@@ -53,4 +89,4 @@ Sabrás que has terminado cuando **puedas completar tu happy path solo con el te
 
 ---
 
-La primera parte se empieza en clase el lunes 21 de diciembre y se entrega el lunes 11 de enero. Lo que quede en el apartado de pendientes de tu informe lo retomarás en la segunda parte, con el proyecto de Angular.
+Lo que quede en el apartado de pendientes de tu informe lo retomarás en el proyecto siguiente, junto con la parte de la accesibilidad que depende de JavaScript.

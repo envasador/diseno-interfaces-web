@@ -35,7 +35,7 @@ En la práctica, esto significa que en casi cualquier empresa en la que trabajes
 
 ## Cómo vas a trabajar en esta órbita
 
-En esta primera parte de la órbita vas a **auditar la maqueta de tu proyecto**, lo que quiere decir que vas a revisarla a mano, pasarle varias herramientas automáticas, corregir lo que falle y documentarlo todo en un archivo `ACCESIBILIDAD.md`. Como tu maqueta es HTML y CSS, te vas a centrar en lo que se resuelve con esos dos lenguajes. Lo que depende de JavaScript (los menús que se despliegan, las ventanas modales, los avisos o el vídeo) lo verás en la segunda parte, con el proyecto de Angular.
+En esta primera parte de la órbita vas a **tomar contacto con la accesibilidad de la maqueta de tu proyecto**, lo que quiere decir que vas a recorrerla con el teclado y con un lector de pantalla, pasarle dos herramientas automáticas y anotarlo todo en un archivo `ACCESIBILIDAD.md`. En el siguiente proyecto la auditarás entera, corregirás lo que falle y lo documentarás. Como tu maqueta es HTML y CSS, te vas a centrar en lo que se resuelve con esos dos lenguajes. Lo que depende de JavaScript (los menús que se despliegan, las ventanas modales, los avisos o el vídeo) lo verás en la segunda parte, con el proyecto de Angular.
 
 Para consultar las pautas vas a usar [accesible.es](https://accesible.es/), una guía en español que las resume ordenadas por temas (color, encabezados, enlaces, foco, formularios, imágenes...). Cada apartado de estos apuntes te indica qué páginas de la guía conviene revisar.
 
